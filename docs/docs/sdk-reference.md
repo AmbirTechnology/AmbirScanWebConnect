@@ -401,7 +401,7 @@ equivalent on macOS. On macOS they are **ignored, not rejected** — the scan st
 | `barcodeFormats`, `barcodeStopAfterFirst` | Applied | Ignored — every symbology is searched |
 | `barcodeFilterLevel` | Applied | Applied, with different thresholds. `VeryHigh` also discards barcodes shorter than six characters. |
 | `requestTimeoutSeconds: 0` | No timeout | A 300-second timeout |
-| Auto-scan | Stays on until disabled, or until no page collects images for five minutes | Same, and also switches itself off after three scans in a row that fail or return no pages |
+| Auto-scan | Works on any scanner with a feeder. Stays on until disabled, or until no page collects images for five minutes | **Ambir sheetfed scanners only** — it needs feeder paper state, which only Ambir's ICA driver reports. Stays on under the same rules, and also switches itself off after three scans in a row that fail or return no pages |
 
 ### Results and other calls
 

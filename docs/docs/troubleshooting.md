@@ -1,13 +1,13 @@
 ---
 sidebar_position: 6
-description: Fixes for common AmbirScan Web Connect problems — scanner not found, HTTP 503 from the service, certificate warnings, and browser connection failures.
-keywords: [scanner not found, HTTP 503 scanner service, TWAIN troubleshooting, localhost certificate error]
+description: Fixes for common AmbirScan Web Connect problems on Windows — scanner not found, HTTP 503 from the service, certificate warnings, and browser connection failures.
+keywords: [scanner not found, HTTP 503 scanner service, TWAIN troubleshooting, localhost certificate error, Windows scanner troubleshooting]
 ---
 
-# Troubleshooting
+# Troubleshooting (Windows)
 
-Common issues and their solutions. The steps below are for Windows; on a Mac, see
-[macOS Diagnostics](./guides/macos-diagnostics.md).
+Common issues and their solutions on Windows. On a Mac, see
+[Troubleshooting (macOS)](./troubleshooting-macos.md).
 
 ## Service Not Responding
 

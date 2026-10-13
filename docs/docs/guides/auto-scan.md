@@ -14,6 +14,23 @@ browser in real time.
 This is ideal for high-throughput, hands-free workstations (mailrooms, check-in desks,
 batch document capture) where an operator feeds documents one after another.
 
+:::caution Scanner support
+Auto-scan depends on the scanner reporting whether paper is in its feeder.
+
+On **Windows**, any scanner with a feeder whose TWAIN driver reports paper state can drive
+auto-scan.
+
+On **macOS**, that paper state has to come from the scanner's ImageCaptureCore (ICA) driver,
+and reporting it is a custom capability of Ambir's own ICA driver for Ambir sheetfed
+scanners. ICA drivers from other manufacturers will most likely not report it, in which case
+auto-scan waits for a page that it never sees. **Treat auto-scan on macOS as supported on
+Ambir sheetfed scanners only**, and use `scan()` for everything else — on-demand scanning
+works on any supported scanner.
+
+See [Auto-Scan Never Triggers](../troubleshooting-macos.md#auto-scan-never-triggers) if you
+need to confirm this for a particular scanner.
+:::
+
 ## How it works
 
 1. **Enable** auto-scan with your desired scan settings.

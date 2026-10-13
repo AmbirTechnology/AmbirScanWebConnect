@@ -35,6 +35,7 @@ const sidebars: SidebarsConfig = {
     'sdk-reference',
     'rest-api',
     'troubleshooting',
+    'troubleshooting-macos',
   ],
 };
 
