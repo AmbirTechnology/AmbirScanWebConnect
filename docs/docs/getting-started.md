@@ -36,7 +36,7 @@ Install AmbirScan Web Connect on each computer that has a scanner connected.
 
 ### Windows
 
-[Download the Windows installer](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScanWebConnect_4.1.0.0.exe) and run it as Administrator. The installer sets up:
+[Download the Windows installer](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScanWebConnect_4.1.1.0.exe) and run it as Administrator. The installer sets up:
 
 - **AmbirScan Web Connect Service** — HTTPS REST API on `localhost:53052`
 - **AmbirScan Web Connect Desktop App** — TWAIN scanner interface (runs in the system tray)
@@ -45,7 +45,7 @@ Install AmbirScan Web Connect on each computer that has a scanner connected.
 
 ### macOS
 
-If you use an Ambir scanner, first install the [Ambir ICA Driver](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirIcaDriver.1.2.52.pkg). Then [download the macOS installer](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScannerBridge-4.1.0.0.pkg) and open it. Enter an administrator password when asked (to install the package and trust the HTTPS certificate). When the installer finishes, the service is already running on `localhost:53052` — there is no desktop app to start, so skip to [Step 3](#step-3-verify-the-installation). See the [macOS Installer guide](./guides/macos-installer) for details.
+If you use an Ambir scanner, first install the [Ambir ICA Driver](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirIcaDriver.1.2.52.pkg). Then [download the macOS installer](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScannerBridge-4.1.4.0.pkg) and open it. Enter an administrator password when asked (to install the package and trust the HTTPS certificate). When the installer finishes, the service is already running on `localhost:53052` — there is no desktop app to start, so skip to [Step 3](#step-3-verify-the-installation). See the [macOS Installer guide](./guides/macos-installer) for details.
 
 ## Step 2: Start the Desktop App (Windows)
 

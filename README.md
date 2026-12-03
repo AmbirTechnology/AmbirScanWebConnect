@@ -22,7 +22,7 @@ AmbirScan Web Connect enables web applications to control local document scanner
 
 Want to test scanning without building your own web app? A hosted demo is available:
 
-1. **Download and install AmbirScan Web Connect** — [Windows](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScanWebConnect_4.1.0.0.exe) or [macOS](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScannerBridge-4.1.0.0.pkg)
+1. **Download and install AmbirScan Web Connect** — [Windows](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScanWebConnect_4.1.1.0.exe) or [macOS](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScannerBridge-4.1.4.0.pkg)
 2. **Browse to [https://ambirscanwebconnect.azurewebsites.net](https://ambirscanwebconnect.azurewebsites.net)**
 3. **Select your scanner and scan** — the web app communicates with the scanner service running on your machine
 
@@ -34,8 +34,8 @@ This is the fastest way to verify your installation is working before integratin
 
 Download the installer for your platform and run it on each computer that has a scanner connected:
 
-- **Windows:** [AmbirScanWebConnect_4.1.0.0.exe](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScanWebConnect_4.1.0.0.exe) — sets up the AmbirScan Web Connect Service (HTTPS REST API on `localhost:53052`), the Desktop App (TWAIN scanner interface, runs in the system tray) and a trusted self-signed HTTPS certificate. Requires Administrator privileges.
-- **macOS:** [AmbirScannerBridge-4.1.0.0.pkg](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScannerBridge-4.1.0.0.pkg) — for Ambir scanners, install the [Ambir ICA Driver](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirIcaDriver.1.2.52.pkg) first. sets up a background service on `localhost:53052` that runs at login, and a trusted self-signed HTTPS certificate. Requires an administrator password to install and to trust the certificate.
+- **Windows:** [AmbirScanWebConnect_4.1.1.0.exe](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScanWebConnect_4.1.1.0.exe) — sets up the AmbirScan Web Connect Service (HTTPS REST API on `localhost:53052`), the Desktop App (TWAIN scanner interface, runs in the system tray) and a trusted self-signed HTTPS certificate. Requires Administrator privileges.
+- **macOS:** [AmbirScannerBridge-4.1.4.0.pkg](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScannerBridge-4.1.4.0.pkg) — for Ambir scanners, install the [Ambir ICA Driver](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirIcaDriver.1.2.52.pkg) first. sets up a background service on `localhost:53052` that runs at login, and a trusted self-signed HTTPS certificate. Requires an administrator password to install and to trust the certificate.
 
 ### 2. Add the JavaScript SDK to Your Web App
 
@@ -109,7 +109,7 @@ Firefox is supported on both with [additional certificate setup](https://ambirte
 
 For macOS, see the [macOS Installer guide](https://ambirtechnology.github.io/AmbirScanWebConnect/docs/guides/macos-installer).
 
-1. **[Download the installer](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScanWebConnect_4.1.0.0.exe)**
+1. **[Download the installer](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScanWebConnect_4.1.1.0.exe)**
 2. **Run the installer** as Administrator
 3. **Complete the setup wizard** — the installer will:
    - Install the Windows Service and Desktop Application
@@ -286,8 +286,8 @@ Each image in the returned array contains:
 | `text` | `string` | Decoded barcode text |
 | `barcodeType` | `string` | Barcode format (e.g., `CODE_128`, `PDF_417`, `QR_CODE`) |
 | `confidence` | `number` | Confidence score (0.0 - 1.0) |
-| `isAamva` | `boolean` | `true` if barcode contains AAMVA driver's license data |
-| `parsedData` | `string` | Parsed AAMVA data (when `isAamva` is `true`) |
+| `isAamva` | `boolean` | `true` if the barcode was parsed as an AAMVA driver's license or ID card |
+| `parsedData` | `string` | Parsed AAMVA data as a JSON string (when `isAamva` is `true`) |
 
 ##### `checkPaperLoaded()`
 
@@ -381,7 +381,7 @@ When `barcodeReadingEnabled` is set to `true`, the following barcode formats are
 
 **2D Barcodes:** PDF417, QR Code, Data Matrix, Aztec, MaxiCode
 
-**AAMVA Driver's Licenses:** PDF417 barcodes from North American driver's licenses and ID cards are automatically detected and parsed. Barcode results include `isAamva` and `parsedData` fields with the decoded license data. See the [Barcode Reading Guide](docs/docs/guides/barcode-reading.md) for details.
+**AAMVA Driver's Licenses and ID Cards:** PDF417 barcodes from North American driver's licenses and state-issued ID cards are automatically detected and parsed, for every AAMVA standard version from 2000 through 2020. Barcode results include `isAamva` and `parsedData`; `parsedData` is a JSON string whose `CardType` field is `"DL"` for a driver's license or `"ID"` for a non-driver ID card. See the [Barcode Reading Guide](docs/docs/guides/barcode-reading.md#aamva-drivers-license-decoding) for the full field list.
 
 ## Repository Structure
 
@@ -420,7 +420,7 @@ OCR text extraction and barcode decoding are premium features that require addit
 ### Code License
 
 - **SDK and Sample Code** (`sdk/` and `sample-app/`): [MIT License](LICENSE) — free to use, modify, and integrate into your applications
-- **Windows and macOS Installers and Binaries**: [SDK License and Subscription Agreement](EULA.md) — see EULA.md for terms. Download the [Windows installer](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScanWebConnect_4.1.0.0.exe) or the [macOS installer](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScannerBridge-4.1.0.0.pkg)
+- **Windows and macOS Installers and Binaries**: [SDK License and Subscription Agreement](EULA.md) — see EULA.md for terms. Download the [Windows installer](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScanWebConnect_4.1.1.0.exe) or the [macOS installer](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScannerBridge-4.1.4.0.pkg)
 - **Third-Party Components:** See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for open source license notices
 
 ### Open Source Components

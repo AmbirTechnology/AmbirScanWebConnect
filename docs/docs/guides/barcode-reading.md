@@ -114,11 +114,25 @@ report them by the name in the second column.
 
 ## AAMVA Driver's License Decoding
 
-AmbirScan Web Connect includes built-in AAMVA (American Association of Motor Vehicle Administrators) decoding for North American driver's licenses and identification cards. When a PDF_417 barcode from a driver's license is detected, the barcode result includes parsed AAMVA data.
+AmbirScan Web Connect includes built-in AAMVA (American Association of Motor Vehicle Administrators) decoding for North American driver's licenses and identification cards. When a PDF_417 barcode from one of these cards is detected, the barcode result includes parsed AAMVA data.
 
 ### How It Works
 
-The PDF_417 barcode on the back of North American driver's licenses encodes personal and license data in the AAMVA standard format. AmbirScan Web Connect automatically detects AAMVA-encoded barcodes and parses the structured data.
+The PDF_417 barcode on the back of North American driver's licenses and state-issued ID cards encodes personal and license data in the AAMVA standard format. AmbirScan Web Connect automatically detects AAMVA-encoded barcodes and parses the structured data.
+
+Both card types are parsed, and every AAMVA standard version from 2000 through 2020 is
+recognized. Use the `CardType` field to tell a driver's license from a non-driver ID card.
+
+:::note Changed in 4.1.1.0 (Windows) and 4.1.4.0 (macOS)
+Earlier releases parsed driver's licenses only. On a state-issued ID card the barcode was
+decoded, but `parsedData` came back as the string `"null"`. Cards encoded to the AAMVA 2000,
+2003 and 2005 standards were not recognized as ID barcodes at all and returned only the raw
+barcode text.
+
+`isAamva` is now `true` only when the barcode was actually parsed, so it is no longer
+possible to get `isAamva: true` with `parsedData` set to `"null"`. If your code checked
+`parsedData !== "null"`, checking `isAamva` is now enough.
+:::
 
 ### Barcode Result Fields
 
@@ -126,8 +140,26 @@ When an AAMVA barcode is detected, the barcode object includes additional fields
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `isAamva` | `boolean` | `true` if the barcode contains AAMVA-encoded data |
-| `parsedData` | `string` | Parsed AAMVA data from the driver's license |
+| `isAamva` | `boolean` | `true` if the barcode was parsed as an AAMVA driver's license or ID card |
+| `parsedData` | `string` | Parsed AAMVA data as a JSON string |
+
+### Parsed AAMVA Fields
+
+`parsedData` is a JSON string — parse it with `JSON.parse()`. It carries the cardholder and
+document fields encoded on the card. The ones most often needed are:
+
+| Field | Values |
+|-------|--------|
+| `CardType` | `"DL"` for a driver's license, `"ID"` for a non-driver ID card |
+| `AamvaVersion` | AAMVA standard version from the barcode header, for example `8` (2013) or `10` (2020) |
+| `FirstName` | Given name |
+| `MiddleName` | Middle name, or `""` |
+| `LastName` | Family name |
+| `ComplianceType` | `"FullyCompliant"`, `"MateriallyCompliant"`, `"NonCompliant"`, or `""` when the card doesn't say |
+| `IsRealId` | `true` for a REAL ID card, `false` if not, `null` when the card doesn't say |
+
+On a non-driver ID card the license-only fields are empty: `Class` and `Rest` are `""`, and
+`ClassEnd` is `"NONE"`.
 
 ### Example
 
@@ -141,16 +173,16 @@ const images = await scanner.scan({
 
 images.forEach(image => {
     image.barcodes?.forEach(barcode => {
-        if (barcode.isAamva && barcode.parsedData) {
-            console.log('Driver License Data:', barcode.parsedData);
-        }
+        if (!barcode.isAamva) return;
+        const id = JSON.parse(barcode.parsedData);
+        console.log(id.CardType, id.FirstName, id.LastName, id.IsRealId);
     });
 });
 ```
 
 :::tip
-For best results scanning driver's licenses, use 300 DPI, Color mode and
-`barcodeFormats: ['Pdf417']`. The PDF_417 barcode on the back of the license is typically
+For best results scanning driver's licenses and ID cards, use 300 DPI, Color mode and
+`barcodeFormats: ['Pdf417']`. The PDF_417 barcode on the back of the card is typically
 small and dense, and limiting the search to PDF417 is both faster and more reliable than
 searching every symbology.
 :::

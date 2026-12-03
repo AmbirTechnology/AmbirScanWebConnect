@@ -15,8 +15,8 @@ JavaScript SDK and REST API do not change.
 
 | Platform | Installer |
 |----------|-----------|
-| Windows | [AmbirScanWebConnect_4.1.0.0.exe](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScanWebConnect_4.1.0.0.exe) |
-| macOS | [AmbirScannerBridge-4.1.0.0.pkg](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScannerBridge-4.1.0.0.pkg) |
+| Windows | [AmbirScanWebConnect_4.1.1.0.exe](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScanWebConnect_4.1.1.0.exe) |
+| macOS | [AmbirScannerBridge-4.1.4.0.pkg](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScannerBridge-4.1.4.0.pkg) |
 
 Distribute the installer to your end users. Each handles all setup automatically. The rest
 of this section covers Windows; for macOS see the [macOS Installer guide](./macos-installer.md).
@@ -50,7 +50,7 @@ Use **Windows Add/Remove Programs** (Settings > Apps > Installed apps) to uninst
 Run the package from the command line or a device-management tool:
 
 ```bash
-sudo installer -pkg AmbirScannerBridge-4.1.0.0.pkg -target /
+sudo installer -pkg AmbirScannerBridge-4.1.4.0.pkg -target /
 ```
 
 The service runs per user. The installer configures it for whoever is logged in at the

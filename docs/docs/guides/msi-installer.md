@@ -144,7 +144,7 @@ under the 32-bit (`WOW6432Node`) view:
 ```
 HKLM\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\{D5747ED3-ECD7-4861-8BBF-5379880EF1CA}
   DisplayName: AmbirScan Web Connect
-  DisplayVersion: 4.1.0.0
+  DisplayVersion: 4.1.1.0
   Publisher: Ambir Technology, Inc.
 ```
 

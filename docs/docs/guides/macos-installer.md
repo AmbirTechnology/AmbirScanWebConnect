@@ -26,14 +26,14 @@ process** — there is no separate desktop app to start and no Windows-style ser
 
 ## Download
 
-- [Download the macOS installer](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScannerBridge-4.1.0.0.pkg) (`AmbirScannerBridge-4.1.0.0.pkg`)
+- [Download the macOS installer](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScannerBridge-4.1.4.0.pkg) (`AmbirScannerBridge-4.1.4.0.pkg`)
 - For Ambir scanners, also [download the Ambir ICA Driver 1.2.52](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirIcaDriver.1.2.52.pkg) (`AmbirIcaDriver.1.2.52.pkg`)
 
 ## Installation
 
 1. If you use an Ambir scanner, install the Ambir ICA Driver first: open
    `AmbirIcaDriver.1.2.52.pkg` and follow the installer.
-2. Open `AmbirScannerBridge-4.1.0.0.pkg`. The installer window is titled **Ambir Scanner Bridge**.
+2. Open `AmbirScannerBridge-4.1.4.0.pkg`. The installer window is titled **Ambir Scanner Bridge**.
 3. Read and accept the license agreement.
 4. When asked, enter an administrator password. macOS asks for it to install the package and
    to trust the HTTPS certificate the installer creates for this Mac.

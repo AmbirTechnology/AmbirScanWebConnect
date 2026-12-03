@@ -267,8 +267,8 @@ setting appears to have no effect.
 | `text` | `string` | Decoded barcode text |
 | `barcodeType` | `string` | Barcode format (e.g., `CODE_128`, `PDF_417`, `QR_CODE`) |
 | `confidence` | `number` | Confidence score (0.0 - 1.0) |
-| `isAamva` | `boolean` | `true` if barcode contains AAMVA driver's license data |
-| `parsedData` | `string` | Parsed AAMVA data (when `isAamva` is `true`) |
+| `isAamva` | `boolean` | `true` if the barcode was parsed as an AAMVA driver's license or ID card |
+| `parsedData` | `string` | Parsed AAMVA data as a JSON string (when `isAamva` is `true`). See [Parsed AAMVA Fields](./guides/barcode-reading.md#parsed-aamva-fields) |
 
 ---
 
