@@ -80,8 +80,8 @@ available; the desktop version is included only when the desktop app is connecte
 {
   "success": true,
   "productName": "AmbirScan Web Connect",
-  "serviceVersion": "4.1.1.0",
-  "desktopVersion": "4.1.1.0",
+  "serviceVersion": "4.1.2.0",
+  "desktopVersion": "4.1.2.0",
   "desktopAppConnected": true,
   "timestamp": "2026-02-25T12:00:00Z"
 }

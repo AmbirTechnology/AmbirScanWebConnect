@@ -15,7 +15,7 @@ JavaScript SDK and REST API do not change.
 
 | Platform | Installer |
 |----------|-----------|
-| Windows | [AmbirScanWebConnect_4.1.1.0.exe](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScanWebConnect_4.1.1.0.exe) |
+| Windows | [AWC_4.1.2.0_2026-12-07.zip](https://ambirfileshare.s3.us-west-2.amazonaws.com/AWC_4.1.2.0_2026-12-07.zip) — contains `AmbirScanWebConnect_4.1.2.0.exe` and the `.msi` it wraps |
 | macOS | [AmbirScannerBridge-4.1.4.0.pkg](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScannerBridge-4.1.4.0.pkg) |
 
 Distribute the installer to your end users. Each handles all setup automatically. The rest

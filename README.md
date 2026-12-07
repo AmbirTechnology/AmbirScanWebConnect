@@ -22,7 +22,7 @@ AmbirScan Web Connect enables web applications to control local document scanner
 
 Want to test scanning without building your own web app? A hosted demo is available:
 
-1. **Download and install AmbirScan Web Connect** — [Windows](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScanWebConnect_4.1.1.0.exe) or [macOS](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScannerBridge-4.1.4.0.pkg)
+1. **Download and install AmbirScan Web Connect** — [Windows](https://ambirfileshare.s3.us-west-2.amazonaws.com/AWC_4.1.2.0_2026-12-07.zip) or [macOS](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScannerBridge-4.1.4.0.pkg)
 2. **Browse to [https://ambirscanwebconnect.azurewebsites.net](https://ambirscanwebconnect.azurewebsites.net)**
 3. **Select your scanner and scan** — the web app communicates with the scanner service running on your machine
 
@@ -34,7 +34,7 @@ This is the fastest way to verify your installation is working before integratin
 
 Download the installer for your platform and run it on each computer that has a scanner connected:
 
-- **Windows:** [AmbirScanWebConnect_4.1.1.0.exe](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScanWebConnect_4.1.1.0.exe) — sets up the AmbirScan Web Connect Service (HTTPS REST API on `localhost:53052`), the Desktop App (TWAIN scanner interface, runs in the system tray) and a trusted self-signed HTTPS certificate. Requires Administrator privileges.
+- **Windows:** [AWC_4.1.2.0_2026-12-07.zip](https://ambirfileshare.s3.us-west-2.amazonaws.com/AWC_4.1.2.0_2026-12-07.zip) — extract it and run `AmbirScanWebConnect_4.1.2.0.exe`. Sets up the AmbirScan Web Connect Service (HTTPS REST API on `localhost:53052`), the Desktop App (TWAIN scanner interface, runs in the system tray) and a trusted self-signed HTTPS certificate. Requires Administrator privileges.
 - **macOS:** [AmbirScannerBridge-4.1.4.0.pkg](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScannerBridge-4.1.4.0.pkg) — for Ambir scanners, install the [Ambir ICA Driver](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirIcaDriver.1.2.52.pkg) first. sets up a background service on `localhost:53052` that runs at login, and a trusted self-signed HTTPS certificate. Requires an administrator password to install and to trust the certificate.
 
 ### 2. Add the JavaScript SDK to Your Web App
@@ -109,8 +109,8 @@ Firefox is supported on both with [additional certificate setup](https://ambirte
 
 For macOS, see the [macOS Installer guide](https://ambirtechnology.github.io/AmbirScanWebConnect/docs/guides/macos-installer).
 
-1. **[Download the installer](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScanWebConnect_4.1.1.0.exe)**
-2. **Run the installer** as Administrator
+1. **[Download the installer](https://ambirfileshare.s3.us-west-2.amazonaws.com/AWC_4.1.2.0_2026-12-07.zip)** and extract the zip
+2. **Run `AmbirScanWebConnect_4.1.2.0.exe`** as Administrator
 3. **Complete the setup wizard** — the installer will:
    - Install the Windows Service and Desktop Application
    - Generate and install a self-signed HTTPS certificate
@@ -420,7 +420,7 @@ OCR text extraction and barcode decoding are premium features that require addit
 ### Code License
 
 - **SDK and Sample Code** (`sdk/` and `sample-app/`): [MIT License](LICENSE) — free to use, modify, and integrate into your applications
-- **Windows and macOS Installers and Binaries**: [SDK License and Subscription Agreement](EULA.md) — see EULA.md for terms. Download the [Windows installer](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScanWebConnect_4.1.1.0.exe) or the [macOS installer](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScannerBridge-4.1.4.0.pkg)
+- **Windows and macOS Installers and Binaries**: [SDK License and Subscription Agreement](EULA.md) — see EULA.md for terms. Download the [Windows installer](https://ambirfileshare.s3.us-west-2.amazonaws.com/AWC_4.1.2.0_2026-12-07.zip) or the [macOS installer](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScannerBridge-4.1.4.0.pkg)
 - **Third-Party Components:** See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for open source license notices
 
 ### Open Source Components
@@ -434,7 +434,6 @@ The proprietary Runtime incorporates the following third-party open source softw
 | [Leptonica](https://github.com/DanBloomberg/leptonica) | Image processing used by Tesseract | BSD 2-Clause | ✓ | |
 | [ZXing.Net](https://github.com/micjahn/ZXing.Net) | Barcode detection and decoding in scanned images | Apache License 2.0 | ✓ | |
 | [OpenCV](https://github.com/opencv/opencv) and [OpenCvSharp](https://github.com/shimat/opencvsharp) | Image preprocessing for barcode decoding | Apache License 2.0 | ✓ | |
-| [FFmpeg](https://ffmpeg.org) | Included with OpenCV's Windows runtime (video plugin, not used) | LGPL 2.1 or later | ✓ | |
 | [Serilog](https://serilog.net) | Logging | Apache License 2.0 | ✓ | ✓ |
 | [.NET runtime](https://github.com/dotnet/runtime) | Application runtime | MIT | ✓ | ✓ |
 | [IdParser](https://github.com/c0shea/IdParser) | AAMVA driver's license and ID card parsing | MIT | ✓ | ✓ |

@@ -36,7 +36,7 @@ Install AmbirScan Web Connect on each computer that has a scanner connected.
 
 ### Windows
 
-[Download the Windows installer](https://ambirfileshare.s3.us-west-2.amazonaws.com/AmbirScanWebConnect_4.1.1.0.exe) and run it as Administrator. The installer sets up:
+[Download the Windows installer](https://ambirfileshare.s3.us-west-2.amazonaws.com/AWC_4.1.2.0_2026-12-07.zip), extract the zip, and run `AmbirScanWebConnect_4.1.2.0.exe` as Administrator. The installer sets up:
 
 - **AmbirScan Web Connect Service** — HTTPS REST API on `localhost:53052`
 - **AmbirScan Web Connect Desktop App** — TWAIN scanner interface (runs in the system tray)

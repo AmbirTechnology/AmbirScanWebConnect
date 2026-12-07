@@ -44,11 +44,29 @@ C:\Program Files (x86)\ASWCNextgen\
 
 ---
 
+## Download
+
+The Windows download is a zip containing both the bootstrapper and the MSI it wraps:
+
+```
+AWC_4.1.2.0_2026-12-07.zip
+├── AmbirScanWebConnect_4.1.2.0.exe   bootstrapper - run this for a normal install
+└── AmbirScanWebConnect_4.1.2.0.msi   the MSI itself, for deployment tooling
+```
+
+Run the `.exe` unless you are deploying through Group Policy, Intune or another tool that
+takes an MSI directly. The bootstrapper installs the x86 Visual C++ runtime if it is
+missing; the bare MSI does not.
+
+---
+
 ## Standard Installation
 
-1. Run `AmbirScanWebConnect.exe` as **Administrator** (right-click > Run as Administrator)
+1. Extract the zip and run `AmbirScanWebConnect_4.1.2.0.exe` as **Administrator**
+   (right-click > Run as Administrator)
 2. Follow the installation wizard
 3. The installer performs the following automatically:
+   - Closes the Desktop App if it is already running (see [Upgrading](#upgrading))
    - Copies all application files
    - Creates firewall rules for the Desktop App
    - Registers the Windows Service (`AmbirScanWebConnect`) with Automatic startup
@@ -80,7 +98,7 @@ If using the full installer package (not a manual deployment), the certificate s
 For automated deployments, the installer supports silent mode:
 
 ```batch
-AmbirScanWebConnect.exe SILENT=1
+AmbirScanWebConnect_4.1.2.0.exe SILENT=1
 ```
 
 In silent mode:
@@ -89,10 +107,24 @@ In silent mode:
 - Installation proceeds with default settings
 - Firewall rules and service registration are performed automatically
 
+:::caution Silent upgrades do not close the Desktop App
+The automatic close described under [Upgrading](#upgrading) does not run during a **silent
+upgrade** — the installer only discovers the older version after the point at which it would
+have closed the app, so files the upgrade needs to replace can still be locked and Windows
+may defer them to the next reboot. Silent *uninstall* is unaffected.
+
+If you push upgrades silently, close the app first:
+
+```batch
+taskkill /im AmbirWebScan.exe /f
+AmbirScanWebConnect_4.1.2.0.exe SILENT=1
+```
+:::
+
 ### Silent Installation with Logging
 
 ```batch
-AmbirScanWebConnect.exe SILENT=1
+AmbirScanWebConnect_4.1.2.0.exe SILENT=1
 ```
 
 The installer writes logs to: `%TEMP%\AmbirScanWebConnect_*.log`
@@ -100,8 +132,11 @@ The installer writes logs to: `%TEMP%\AmbirScanWebConnect_*.log`
 ### Silent Uninstall
 
 ```batch
-msiexec /x {58CCE509-0ECB-4E65-B52F-3DF5E070CC44} /qn /l*v uninstall.log
+msiexec /x {232F16F6-D39D-45B0-873F-1045260BA6B5} /qn /l*v uninstall.log
 ```
+
+The product code above is for 4.1.2.0 and changes with every release — see
+[Registry Entries](#registry-entries).
 
 ---
 
@@ -142,9 +177,9 @@ The installer creates standard MSI uninstall registry entries. On 64-bit Windows
 under the 32-bit (`WOW6432Node`) view:
 
 ```
-HKLM\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\{D5747ED3-ECD7-4861-8BBF-5379880EF1CA}
+HKLM\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\{232F16F6-D39D-45B0-873F-1045260BA6B5}
   DisplayName: AmbirScan Web Connect
-  DisplayVersion: 4.1.1.0
+  DisplayVersion: 4.1.2.0
   Publisher: Ambir Technology, Inc.
 ```
 
@@ -155,14 +190,26 @@ version should search for `DisplayName` = `AmbirScan Web Connect` rather than a 
 
 ## Upgrading
 
-The installer supports in-place upgrades from version 3.0.0 and later:
+To upgrade, run the new installer. It detects and replaces the previous version:
 
-- Previous versions are detected automatically
+- **The Desktop App is closed automatically.** Earlier releases asked the user to exit
+  `AmbirWebScan.exe` by hand before the upgrade could continue. Since 4.1.2.0 the installer
+  terminates it for you, so there is no prompt. Only the copy under
+  `C:\Program Files (x86)\ASWCNextgen\` is matched, by full path — a build you are running
+  from somewhere else is left alone.
+- Previous versions from 3.0.0 up to and including 4.1.1.0 are detected automatically
 - Files are updated in place
 - Service registration is preserved
-- User configuration files (`appsettings.json`) may be overwritten — back them up if you've made custom changes
+- User configuration files (`appsettings.json`) may be overwritten — back them up if you've
+  made custom changes
 
-To upgrade, simply run the new installer. It will detect and replace the previous version.
+:::note
+The Desktop App is terminated rather than asked to close, so start an upgrade when no scan
+is in progress. There is nothing unsaved in the app itself — scanned images have already
+been handed to your web application — but a scan running at that moment is lost.
+:::
+
+Silent upgrades need one extra step; see [Silent Installation](#silent-installation).
 
 ---
 
@@ -177,16 +224,18 @@ To upgrade, simply run the new installer. It will detect and replace the previou
 ### From Command Line
 
 ```batch
-msiexec /x {58CCE509-0ECB-4E65-B52F-3DF5E070CC44}
+msiexec /x {232F16F6-D39D-45B0-873F-1045260BA6B5}
 ```
 
 ### What Uninstall Does
 
 The uninstaller performs the following:
 
-1. **Removes the Windows Service** — Runs `sc delete AmbirScanWebConnect`
-2. **Removes firewall rules** — Deletes all rules in the "AmbirScan Web Connect Networking" group
-3. **Removes installed files** — Deletes the `C:\Program Files (x86)\ASWCNextgen\` directory
+1. **Closes the Desktop App** — terminates `AmbirWebScan.exe` if it is running, so the user
+   is not asked to exit it first (new in 4.1.2.0)
+2. **Removes the Windows Service** — Runs `sc delete AmbirScanWebConnect`
+3. **Removes firewall rules** — Deletes all rules in the "AmbirScan Web Connect Networking" group
+4. **Removes installed files** — Deletes the `C:\Program Files (x86)\ASWCNextgen\` directory
 
 ### What Uninstall Does NOT Remove
 
@@ -226,7 +275,7 @@ Use this checklist when deploying to a new client machine:
 - [ ] **System requirements met** — Windows 10 or Windows 11 (x64 or Arm64), administrator access
 - [ ] **Scanner connected** — TWAIN-compatible scanner plugged in and powered on
 - [ ] **TWAIN driver installed** — Scanner manufacturer's TWAIN driver is installed
-- [ ] **Run installer** — `AmbirScanWebConnect.exe` as Administrator
+- [ ] **Run installer** — `AmbirScanWebConnect_4.1.2.0.exe` as Administrator
 - [ ] **Install certificate** — `ASWCNCertManager.exe install` (from elevated prompt)
 - [ ] **Verify certificate** — `ASWCNCertManager.exe status` (all items show checkmarks)
 - [ ] **Start service** — `net start AmbirScanWebConnect` (or verify it's running in `services.msc`)
@@ -305,9 +354,10 @@ Use this checklist when deploying to a new client machine:
 **Symptom:** Old version is still present after running the new installer.
 
 **Solutions:**
-1. Uninstall the old version manually first:
+1. Uninstall the old version manually first, using that version's own product code from
+   `HKLM\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall`:
    ```batch
-   msiexec /x {58CCE509-0ECB-4E65-B52F-3DF5E070CC44}
+   msiexec /x {232F16F6-D39D-45B0-873F-1045260BA6B5}
    ```
 2. Then run the new installer
 3. If the uninstall also fails, use the [Microsoft Program Install and Uninstall troubleshooter](https://support.microsoft.com/en-us/topic/fix-problems-that-block-programs-from-being-installed-or-removed-cca7d1b6-65a9-3d98-426b-e9f927e1eb4d)
